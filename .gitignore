@@ -1,0 +1,5 @@
+# Fichiers exclus du dépôt Git (modèle Keras local > 100 Mo et caches)
+model_wang.keras
+__pycache__/
+*.pyc
+.DS_Store

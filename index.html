@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuroVision — Classification d'images par réseau de neurones</title>
+  <link rel="stylesheet" href="./static/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div class="brand">
+        <!-- Icône géométrique épurée sans fond ni contour, formes arrondies évoquant un réseau de neurones -->
+        <svg class="brand-icon" viewBox="0 0 64 64" width="48" height="48" aria-hidden="true">
+          <g stroke="#1e293b" stroke-width="3.5" stroke-linecap="round" fill="none">
+            <line x1="14" y1="16" x2="34" y2="24" />
+            <line x1="14" y1="16" x2="34" y2="42" />
+            <line x1="12" y1="34" x2="34" y2="24" />
+            <line x1="12" y1="34" x2="34" y2="42" />
+            <line x1="16" y1="50" x2="34" y2="42" />
+            <line x1="34" y1="24" x2="52" y2="32" />
+            <line x1="34" y1="42" x2="52" y2="32" />
+          </g>
+          <circle cx="14" cy="16" r="5" fill="#1e293b" />
+          <circle cx="12" cy="34" r="5" fill="#1e293b" />
+          <circle cx="16" cy="50" r="5" fill="#1e293b" />
+          <rect x="28.5" y="18.5" width="11" height="11" rx="4" fill="#2563eb" />
+          <rect x="28.5" y="36.5" width="11" height="11" rx="4" fill="#2563eb" />
+          <circle cx="52" cy="32" r="6" fill="#1e293b" />
+        </svg>
+        <div>
+          <h1>NeuroVision</h1>
+          <p class="subtitle">Classification d'images par ResNet50 — Modèle entraîné sur la base Wang (10 classes)</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="panel upload-panel" aria-labelledby="upload-heading">
+        <h2 id="upload-heading">Tester votre image</h2>
+
+        <form id="upload-form" action="/predict" method="POST" enctype="multipart/form-data">
+          <div class="upload-field">
+            <input
+              type="file"
+              id="image-input"
+              name="image"
+              class="visually-hidden"
+              accept="image/*"
+              required
+              aria-describedby="file-hint"
+            >
+            <label for="image-input" class="upload-cta">
+              <span class="upload-cta-title">Importer une image</span>
+              <span id="file-hint" class="upload-cta-sub">JPG, PNG ou WEBP depuis votre appareil</span>
+            </label>
+          </div>
+
+          <figure id="preview-wrapper" class="preview-wrapper" hidden>
+            <img
+              id="preview-img"
+              src=""
+              alt="Aperçu de l'image sélectionnée"
+              width="400"
+              height="300"
+            >
+            <figcaption id="preview-caption" class="preview-caption"></figcaption>
+          </figure>
+
+          <button id="submit-btn" type="submit" class="primary-btn">Lancer la classification</button>
+        </form>
+
+        <section id="result-box" class="result-box" role="status" aria-live="polite" hidden></section>
+      </section>
+
+      <aside class="panel gallery-panel" aria-labelledby="gallery-heading">
+        <h2 id="gallery-heading">6 catégories de test</h2>
+        <p class="gallery-intro">Cliquez sur un cadre photo pour tester directement le réseau sur une image inconnue :</p>
+
+        <div class="mosaic-grid">
+          <button type="button" class="photo-frame" data-sample="./static/samples/plages.jpg" data-label="Plages">
+            <img src="./static/samples/plages.jpg" alt="Exemple Plages" width="240" height="180" loading="lazy">
+            <span class="frame-caption">Plages</span>
+          </button>
+          <button type="button" class="photo-frame" data-sample="./static/samples/monuments.jpg" data-label="Monuments">
+            <img src="./static/samples/monuments.jpg" alt="Exemple Monuments" width="240" height="180" loading="lazy">
+            <span class="frame-caption">Monuments</span>
+          </button>
+          <button type="button" class="photo-frame" data-sample="./static/samples/bus.jpg" data-label="Bus">
+            <img src="./static/samples/bus.jpg" alt="Exemple Bus" width="240" height="180" loading="lazy">
+            <span class="frame-caption">Bus</span>
+          </button>
+          <button type="button" class="photo-frame" data-sample="./static/samples/dinosaures.jpg" data-label="Dinosaures">
+            <img src="./static/samples/dinosaures.jpg" alt="Exemple Dinosaures" width="240" height="180" loading="lazy">
+            <span class="frame-caption">Dinosaures</span>
+          </button>
+          <button type="button" class="photo-frame" data-sample="./static/samples/fleurs.jpg" data-label="Fleurs">
+            <img src="./static/samples/fleurs.jpg" alt="Exemple Fleurs" width="240" height="180" loading="lazy">
+            <span class="frame-caption">Fleurs</span>
+          </button>
+          <button type="button" class="photo-frame" data-sample="./static/samples/chevaux.jpg" data-label="Chevaux">
+            <img src="./static/samples/chevaux.jpg" alt="Exemple Chevaux" width="240" height="180" loading="lazy">
+            <span class="frame-caption">Chevaux</span>
+          </button>
+        </div>
+
+        <p class="all-classes-note">
+          <strong>10 classes supportées :</strong> Afrique, Plages, Monuments, Bus, Dinosaures, Éléphants, Fleurs, Chevaux, Montagnes, Plats.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./static/app.js" type="module"></script>
+</body>
+</html>
